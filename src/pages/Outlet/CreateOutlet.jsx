@@ -69,7 +69,7 @@ const CreateOutlet = () => {
         setForm((prev) => ({
           ...prev,
           ...outlet,
-          cuisine: (outlet.cuisine || []).join(", "),
+          cuisine: (outlet.cuisine || []).join(", "), 
           image: null,
           outletName: outlet.name,
         }));

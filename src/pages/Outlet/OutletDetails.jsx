@@ -1,7 +1,7 @@
 
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { Activity, Tags, Utensils } from "lucide-react";
+import { Activity, Tags, Utensils,Pencil } from "lucide-react";
 
 import outletService from "../../services/outletService";
 import menuItemService from "../../services/menuItemService";
@@ -107,6 +107,13 @@ const OutletDetails = () => {
           >
             {showDetails ? "Close" : "Details"}
           </button>
+            <Link
+            className="secondary-button"
+            to={`/outlets/${id}/edit`}
+            >
+            <Pencil size={17} />
+            Edit
+            </Link>
         </div>
       </div>
 
