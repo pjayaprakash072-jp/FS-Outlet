@@ -32,21 +32,42 @@ const OrderCard = ({ order, onClick,single }) => {
 
         <div className="order-divider"></div>
 
-        {/* Customer */}
-        <div className="order-customer">
-            <p>👤 {order.user?.name || "Customer"}</p>
-
-            <p>📞 {order?.user?.phone || "+1234567890"}</p>
-        </div>
-
-        {/* Address */}
-        <div className="order-address">
-            <span>📍</span>
-            <p>{(order.deliveryAddress).split(",").slice(3).join(",")}</p>
-        </div>
-
         {!single && (
             <>
+            <div className="order-items-scroll-section">
+                <p className="order-items-heading">
+                    Ordered Items 
+                </p>
+                <div className="order-items-scroll">
+                    {
+                        order.items?.map(
+                            (item)=>(
+                                <div className="order-food-item"
+                                key={item._id}
+                                >
+                                    <div className="order-food-image">
+                                        {
+                                            item.image?(
+                                                <img src={item.image}
+                                                    alt={item.name}
+                                                />
+                                            ):(
+                                                <span>🍽️</span>
+                                            )
+                                        }
+                                    </div>
+                                    <div className="order-food-info">
+                                        <p>{item.name}</p>
+                                        <span>Qty:{item.quantity}</span>
+                                        <strong>₹ {item.price*item.quantity}</strong>
+                                    </div>
+                                </div>
+                            )
+                        )
+                    }
+                </div>
+            </div>
+            <div className="order-divider"></div>
             {/* Order Summary */}
             <div className="order-summary">
                 <p>{order.items?.length || 0} items</p>

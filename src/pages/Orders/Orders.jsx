@@ -43,7 +43,7 @@ const Orders = () => {
       }
 
       const response = await managerService.getOrders();
-
+      console.log(response)
       setOrders(response?.orders || []);
       setOrdersNum(response?.orders?.length || 0);
 
