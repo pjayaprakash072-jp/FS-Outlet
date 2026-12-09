@@ -150,6 +150,7 @@ const OrderDetails = () => {
 
         {/* Payment Summary */}
         <div className="details-container">
+          <div className="payment">
           <div className="payment-summary">
             <h2 className="section-title">Payment Summary</h2>
 
@@ -198,6 +199,7 @@ const OrderDetails = () => {
                 {order.paymentStatus}
               </strong>
             </div>
+          </div>
           </div>
         </div>
 

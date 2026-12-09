@@ -1275,13 +1275,19 @@ SEARCH BAR
   items-center justify-center
   overflow-hidden rounded-lg
   bg-slate-200
-  dark:bg-slate-700
+  dark:bg-slate-700 relative
 }
 .order-food-image img{
   @apply h-full w-full object-cover
 }
 .order-food-image span{
   @apply text-2xl
+}
+.order-food-image p{
+  @apply absolute top-0.5 left-0.5 rounded-full
+  h-5 w-5 
+  grid place-items-center 
+  text-xs text-white bg-black/70
 }
 .order-food-info{
   @apply flex min-w-0 flex-1 
@@ -1370,14 +1376,14 @@ SEARCH BAR
   @apply shrink-0 text-sm font-semibold
   text-text-primary dark:text-white
 }
+.payment{
+  @apply flex items-center justify-between gap-3 flex-wrap
+}
 .payment-summary,
 .payment-information{
-  @apply flex flex-col gap-3
+  @apply flex flex-col gap-3 w-full
 }
-.payment-information{
-  @apply mt-6 border-t border-border pt-5
-  dark:border-border-d
-}
+
 .payment-row{
   @apply flex items-center justify-between
   gap-3 text-sm

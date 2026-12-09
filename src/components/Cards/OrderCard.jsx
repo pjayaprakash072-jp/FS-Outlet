@@ -41,16 +41,19 @@ const OrderCard = ({ order, onClick,single }) => {
                 <div className="order-items-scroll">
                     {
                         order.items?.map(
-                            (item)=>(
+                            (item,index)=>(
                                 <div className="order-food-item"
                                 key={item._id}
                                 >
                                     <div className="order-food-image">
                                         {
                                             item.image?(
-                                                <img src={item.image}
-                                                    alt={item.name}
-                                                />
+                                                <>
+                                                    <img src={item.image}
+                                                        alt={item.name}
+                                                    />
+                                                    <p>{index+1}</p>
+                                                </>
                                             ):(
                                                 <span>🍽️</span>
                                             )
