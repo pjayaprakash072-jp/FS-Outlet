@@ -20,7 +20,7 @@ const MenuItemDetails = () => {
   useEffect(() => {
     const fetchItem = async () => {
       try {
-        const res = await managerService.getMenuItemById(id);
+        const res = await managerService.getItemById(id);
         setItem(res.menuItem);
       } catch (err) {
         setError(getErrorMessage(err));

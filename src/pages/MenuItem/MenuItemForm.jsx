@@ -47,7 +47,7 @@ const MenuItemForm = () => {
 
         if (id) {
           // Confirm this method name in your managerService.
-          const menuitem = await managerService.getItem(id);
+          const menuitem = await managerService.getItemById(id);
 
           setForm({
             ...initial,
