@@ -103,7 +103,7 @@ const Orders = () => {
 
 
   const filtered = orders.filter((o) =>
-    `${o.deliveryAddress}`
+    `${o._id.slice(-8)}`
       .toLowerCase()
       .includes(search.toLowerCase())
   );
@@ -127,7 +127,7 @@ const Orders = () => {
           <SearchBar
             value={search}
             onChange={setSearch}
-            placeholder="Search Orders"
+            placeholder="Order Id"
           />
 
           <span className="outlet-count">
