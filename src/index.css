@@ -10,8 +10,8 @@
 
   --color-text-primary:var(--color-slate-900);
   --color-text-secondary:var(--color-slate-500);
-  /* --color-border:#e2e8f0; */
-  --color-border:var(--color-red-600);
+  --color-border:#e2e8f0;
+  /* --color-border:var(--color-red-600); */
   --color-border-d:var(--color-slate-700);
 
   --color-success:var(--color-green-600);
@@ -1199,6 +1199,12 @@ SEARCH BAR
   rounded-4xl border border-border
   bg-surface p-4 hover:shadow-md
   dark:border-border-d dark:bg-slate-900
+  cursor-pointer
+}
+.order-container-single{
+  @apply flex 
+  min-w-0 flex-col gap-3
+  bg-surface dark:bg-slate-900
 }
 .order-header{
   @apply flex items-center justify-between gap-2
@@ -1305,12 +1311,40 @@ SEARCH BAR
 .order-food-info strong{
   @apply text-xs font-bold text-primary dark:text-indigo-400
 }
+.order-items-table-scroll{
+  @apply
+  w-full max-h-52 overflow-y-auto overflow-x-auto
+  rounded-lg border border-border dark:border-border-d
+}
+
+.order-items-table{
+  @apply text-sm text-left w-full
+}
+.order-items-table thead{
+  @apply sticky top-0 z-10
+  bg-surface dark:bg-slate-800
+}
+.order-items-table th{
+  @apply p-3 font-semibold
+  text-text-secondary whitespace-nowrap
+}
+.order-items-table tbody tr{
+  @apply bg-white dark:bg-slate-900
+}
+.order-items-table td{
+  @apply p-3 border-t border-border dark:border-border-d
+}
+.order-items-table td:last-child,
+.order-items-table th:last-child
+{
+@apply text-right whitespace-nowrap
+}
 /* ///pending from outlet grid above... */
 /* ==============================================
   ORDER STATUS STEPS
 ============================================== */
 .status-container{
-  @apply grid grid-cols-3 gap-3
+  @apply sm:flex grid grid-cols-3 gap-3
 }
 .status-step{
   @apply flex min-w-0 sm:min-w-20 flex-1 flex-col
@@ -1376,9 +1410,6 @@ SEARCH BAR
   @apply shrink-0 text-sm font-semibold
   text-text-primary dark:text-white
 }
-.payment{
-  @apply flex items-center justify-between gap-3 flex-wrap
-}
 .payment-summary,
 .payment-information{
   @apply flex flex-col gap-3 w-full
@@ -1404,10 +1435,4 @@ SEARCH BAR
 }
 .payment-total strong{
   @apply text-primary dark:text-indigo-400
-}
-.order-status-mobile{
-  @apply lg:hidden
-}
-.order-status-desktop{
-  @apply hidden lg:block
 }
